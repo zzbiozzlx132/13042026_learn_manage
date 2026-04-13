@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kinh Nghiệm Lãnh Đạo & Quản Lý Thực Chiến</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy:       #0f1f3d;
+  --navy-mid:   #1a3260;
+  --blue:       #2154b9;
+  --blue-light: #3b72e8;
+  --sky:        #e8f0fd;
+  --amber:      #e07c2a;
+  --amber-pale: #fdf3e7;
+  --green:      #1d8a4e;
+  --green-pale: #e8f7ef;
+  --red:        #c0392b;
+  --red-pale:   #fdecea;
+  --ink:        #1a1f2e;
+  --muted:      #64748b;
+  --border:     #dde4f0;
+  --white:      #ffffff;
+  --bg:         #f5f7fc;
+  --card:       #ffffff;
+  --gold:       #c9a227;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body:    'Be Vietnam Pro', sans-serif;
+  --radius:   14px;
+  --radius-sm: 8px;
+  --shadow:   0 2px 16px rgba(15,31,61,.08);
+  --shadow-md:0 8px 32px rgba(15,31,61,.13);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.7;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+}
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--blue-light); border-radius: 99px; }
+
+/* HERO */
+.hero {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 55%, #1e3a7a 100%);
+  color: white;
+  padding: 72px 24px 64px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 80% 20%, rgba(59,114,232,.18) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 20% 80%, rgba(201,162,39,.12) 0%, transparent 60%);
+}
+.hero-badge {
+  display: inline-block;
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.2);
+  color: #a8c4f8;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  padding: 6px 16px;
+  border-radius: 99px;
+  margin-bottom: 24px;
+  position: relative;
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 6vw, 56px);
+  font-weight: 900;
+  line-height: 1.12;
+  margin-bottom: 16px;
+  position: relative;
+}
+.hero h1 span { color: var(--gold); }
+.hero-sub {
+  color: #9bb8f0;
+  font-size: 15px;
+  max-width: 520px;
+  margin: 0 auto 36px;
+  position: relative;
+}
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  position: relative;
+}
+.stat-pill {
+  background: rgba(255,255,255,.1);
+  border: 1px solid rgba(255,255,255,.15);
+  color: white;
+  padding: 8px 18px;
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.stat-pill .dot { width:7px;height:7px;border-radius:50%;background:var(--gold);flex-shrink:0; }
+
+/* NAV */
+.nav-wrap {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 12px rgba(15,31,61,.06);
+}
+.nav-tabs {
+  display: flex;
+  overflow-x: auto;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 16px;
+  -ms-overflow-style: none; scrollbar-width: none;
+}
+.nav-tabs::-webkit-scrollbar { display: none; }
+.nav-tab {
+  white-space: nowrap;
+  padding: 14px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  border-bottom: 2.5px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: color .2s, border-color .2s;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.nav-tab:hover { color: var(--blue); }
+.nav-tab.active { color: var(--blue); border-bottom-color: var(--blue); }
+.nav-num {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: var(--sky);
+  color: var(--blue);
+  font-size: 10px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.nav-tab.active .nav-num { background: var(--blue); color: white; }
+
+/* MAIN */
+.main { max-width: 960px; margin: 0 auto; padding: 40px 20px 80px; }
+
+/* SECTION */
+.section {
+  margin-bottom: 56px;
+  opacity: 0; transform: translateY(24px);
+  animation: fadeUp .55s ease forwards;
+}
+.section:nth-child(1){animation-delay:.05s}
+.section:nth-child(2){animation-delay:.1s}
+.section:nth-child(3){animation-delay:.15s}
+.section:nth-child(4){animation-delay:.2s}
+.section:nth-child(5){animation-delay:.25s}
+.section:nth-child(6){animation-delay:.3s}
+@keyframes fadeUp { to { opacity:1; transform:none; } }
+
+.section-header {
+  display: flex; align-items: center; gap: 16px;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--border);
+}
+.section-num {
+  width:44px;height:44px;border-radius:12px;
+  background:var(--navy);color:white;
+  font-family:var(--font-display);font-size:18px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.section-title { font-family:var(--font-display);font-size:clamp(18px,3vw,24px);font-weight:700;color:var(--navy);line-height:1.2; }
+.section-title small {
+  display:block;font-family:var(--font-body);font-size:12px;font-weight:500;
+  color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:2px;
+}
+
+/* CARDS */
+.card {
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--radius);padding:20px 22px;
+  box-shadow:var(--shadow);margin-bottom:14px;
+  transition:box-shadow .2s,transform .2s;
+}
+.card:hover { box-shadow:var(--shadow-md);transform:translateY(-1px); }
+.card-blue  { border-left:4px solid var(--blue); }
+.card-amber { border-left:4px solid var(--amber); }
+.card-green { border-left:4px solid var(--green); }
+.card-red   { border-left:4px solid var(--red); }
+.card-title { font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px; }
+.card-title.blue  { color:var(--blue); }
+.card-title.amber { color:var(--amber); }
+.card-title.green { color:var(--green); }
+.card-title.red   { color:var(--red); }
+.card p { color:#374151;font-size:14.5px;line-height:1.75; }
+.card p+p { margin-top:8px; }
+
+/* ALERT */
+.alert { border-radius:var(--radius-sm);padding:14px 18px;margin-bottom:14px;font-size:14px;line-height:1.7; }
+.alert-red    { background:var(--red-pale);  border-left:4px solid var(--red); }
+.alert-green  { background:var(--green-pale);border-left:4px solid var(--green); }
+.alert-amber  { background:var(--amber-pale);border-left:4px solid var(--amber); }
+.alert-blue   { background:var(--sky);       border-left:4px solid var(--blue); }
+.alert-gold   { background:#fffbea;          border-left:4px solid var(--gold); }
+.alert strong { font-weight:700; }
+
+/* GRIDS */
+.grid2 { display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px; }
+.grid3 { display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px; }
+@media(max-width:600px){ .grid2{grid-template-columns:1fr} }
+@media(max-width:700px){ .grid3{grid-template-columns:1fr} }
+
+/* STEPS */
+.steps { display:flex;flex-direction:column;gap:0;margin-bottom:14px; }
+.step { display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--border); }
+.step:last-child { border-bottom:none; }
+.step-num {
+  width:34px;height:34px;border-radius:50%;
+  background:var(--blue);color:white;font-weight:700;font-size:14px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;
+}
+.step-body { flex:1; }
+.step-body strong { display:block;font-size:14px;font-weight:700;color:var(--navy);margin-bottom:4px; }
+.step-body p { font-size:14px;color:#4b5563; }
+
+/* TABLE */
+.tbl-wrap { overflow-x:auto;margin-bottom:14px;border-radius:var(--radius-sm);border:1px solid var(--border); }
+table { width:100%;border-collapse:collapse;font-size:14px; }
+thead th {
+  background:var(--navy);color:white;font-weight:600;
+  padding:11px 14px;text-align:left;font-size:12px;letter-spacing:.05em;text-transform:uppercase;
+}
+tbody tr:nth-child(even) { background:#f8f9fc; }
+tbody td { padding:11px 14px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.65; }
+tbody tr:last-child td { border-bottom:none; }
+
+/* SKA */
+.ska-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px; }
+@media(max-width:680px){ .ska-grid{grid-template-columns:1fr} }
+.ska-card { border-radius:var(--radius);padding:20px;border:1px solid var(--border);background:white; }
+.ska-label { font-size:22px;font-family:var(--font-display);font-weight:900;margin-bottom:4px; }
+.ska-name { font-weight:700;font-size:14px;color:var(--navy);margin-bottom:8px; }
+.ska-card p { font-size:13.5px;color:#4b5563;line-height:1.65; }
+.ska-tag { display:inline-block;margin-top:10px;font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px; }
+.tag-green { background:var(--green-pale);color:var(--green); }
+.tag-red   { background:var(--red-pale);  color:var(--red); }
+
+/* BULLET LIST */
+.blist { list-style:none;padding:0;margin:0; }
+.blist li {
+  padding:6px 0 6px 22px;position:relative;
+  font-size:14px;color:#374151;line-height:1.65;
+  border-bottom:1px dashed #e5e9f2;
+}
+.blist li:last-child { border-bottom:none; }
+.blist li::before { content:'›';position:absolute;left:4px;color:var(--blue);font-weight:700;font-size:16px;top:4px; }
+
+/* COMPARE */
+.compare-wrap { display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px; }
+@media(max-width:580px){ .compare-wrap{grid-template-columns:1fr} }
+.compare-card { border-radius:var(--radius);padding:18px 20px;border:1px solid var(--border); }
+.compare-card.bad  { background:var(--red-pale);  border-top:3px solid var(--red); }
+.compare-card.good { background:var(--green-pale);border-top:3px solid var(--green); }
+.compare-head { font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px; }
+.compare-card.bad  .compare-head { color:var(--red); }
+.compare-card.good .compare-head { color:var(--green); }
+
+/* FLOW */
+.flow { display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px; }
+@media(max-width:640px){ .flow{grid-template-columns:repeat(2,1fr)} }
+@media(max-width:380px){ .flow{grid-template-columns:1fr} }
+.flow-step {
+  background:white;border:1px solid var(--border);
+  border-radius:var(--radius-sm);padding:16px 14px;
+  text-align:center;position:relative;box-shadow:var(--shadow);
+}
+.flow-arrow {
+  position:absolute;right:-14px;top:50%;transform:translateY(-50%);
+  color:var(--blue-light);font-size:20px;z-index:1;display:none;
+}
+@media(min-width:641px){ .flow-step:not(:last-child) .flow-arrow{display:block} }
+.flow-num {
+  width:30px;height:30px;border-radius:50%;background:var(--navy);color:white;
+  font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;margin:0 auto 8px;
+}
+.flow-title { font-weight:700;font-size:13px;color:var(--navy);margin-bottom:6px; }
+.flow-desc  { font-size:12px;color:var(--muted);line-height:1.55; }
+
+/* SUMMARY */
+.summary-grid { display:grid;grid-template-columns:repeat(2,1fr);gap:14px; }
+@media(max-width:580px){ .summary-grid{grid-template-columns:1fr} }
+.summary-card {
+  background:white;border:1px solid var(--border);border-radius:var(--radius);
+  padding:18px 20px;box-shadow:var(--shadow);display:flex;gap:14px;
+  transition:box-shadow .2s,transform .2s;
+}
+.summary-card:hover { box-shadow:var(--shadow-md);transform:translateY(-2px); }
+.sum-icon {
+  width:40px;height:40px;border-radius:10px;background:var(--sky);color:var(--blue);
+  font-family:var(--font-display);font-weight:900;font-size:16px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.sum-title { font-weight:700;font-size:14px;color:var(--navy);margin-bottom:4px; }
+.sum-desc  { font-size:13px;color:#4b5563;line-height:1.6; }
+
+/* QUOTE */
+.quote-block {
+  background:var(--navy);color:white;border-radius:var(--radius);
+  padding:22px 24px;margin-bottom:14px;position:relative;overflow:hidden;
+}
+.quote-block::before {
+  content:'"';position:absolute;top:-10px;left:12px;
+  font-size:100px;font-family:var(--font-display);color:rgba(255,255,255,.08);line-height:1;
+}
+.quote-block p { font-size:15px;line-height:1.75;position:relative; }
+.quote-block .quote-label { font-size:11px;color:#9bb8f0;font-weight:600;text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px; }
+
+/* DIVIDER */
+.divider { height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);margin:40px 0; }
+
+/* FOOTER */
+.footer { background:var(--navy);color:#9bb8f0;text-align:center;padding:32px 24px;font-size:13px; }
+.footer strong { color:white; }
+
+/* BACK TOP */
+.back-top {
+  position:fixed;bottom:28px;right:28px;
+  width:44px;height:44px;border-radius:50%;
+  background:var(--blue);color:white;font-size:20px;
+  display:flex;align-items:center;justify-content:center;
+  text-decoration:none;box-shadow:0 4px 16px rgba(33,84,185,.4);
+  transition:background .2s,transform .2s;z-index:999;
+}
+.back-top:hover { background:var(--navy);transform:translateY(-2px); }
+
+/* PROGRESS */
+.progress-bar {
+  position:fixed;top:0;left:0;height:3px;
+  background:linear-gradient(90deg,var(--blue),var(--gold));
+  z-index:9999;width:0%;transition:width .1s;
+}
+
+/* HEADING HELPER */
+.h3 { font-size:15px;font-weight:700;color:var(--navy);margin-bottom:12px; }
+.mt8 { margin-top:8px; }
+.mb0 { margin-bottom:0; }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-badge">Tài liệu lưu trữ cá nhân</div>
+  <h1>Kinh Nghiệm <span>Lãnh Đạo</span><br>& Quản Lý Thực Chiến</h1>
+  <p class="hero-sub">Đúc rút từ thực tế — Hệ thống hoá để áp dụng mỗi ngày</p>
+  <div class="hero-stats">
+    <span class="stat-pill"><span class="dot"></span>6 Chủ đề cốt lõi</span>
+    <span class="stat-pill"><span class="dot"></span>SKA Framework</span>
+    <span class="stat-pill"><span class="dot"></span>Quy trình thực chiến</span>
+    <span class="stat-pill"><span class="dot"></span>Quản lý khách hàng</span>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav class="nav-wrap">
+  <div class="nav-tabs">
+    <a href="#sec1" class="nav-tab active"><span class="nav-num">1</span>Nguyên Tắc</a>
+    <a href="#sec2" class="nav-tab"><span class="nav-num">2</span>Xử Lý Vấn Đề</a>
+    <a href="#sec3" class="nav-tab"><span class="nav-num">3</span>SKA Framework</a>
+    <a href="#sec4" class="nav-tab"><span class="nav-num">4</span>Nhận Task</a>
+    <a href="#sec5" class="nav-tab"><span class="nav-num">5</span>Quy Trình SOP</a>
+    <a href="#sec6" class="nav-tab"><span class="nav-num">6</span>Khách Hàng</a>
+    <a href="#summary" class="nav-tab"><span class="nav-num">★</span>Tổng Kết</a>
+  </div>
+</nav>
+
+<main class="main">
+
+<!-- ═══ SECTION 1 ═══ -->
+<section class="section" id="sec1">
+  <div class="section-header">
+    <div class="section-num">01</div>
+    <div class="section-title">Bộ Nguyên Tắc & Luật Chơi<small>Nền móng của mọi tổ chức</small></div>
+  </div>
+
+  <div class="alert alert-red">
+    <strong>❌ Vấn đề hay gặp:</strong> Không có bộ nguyên tắc = ai nói gì cũng OK = tổ chức bị loạn. Leader bị cuốn theo yêu cầu từng ngày, nhân viên không biết chuẩn nào đúng — ai nói to hơn thì thắng.
+  </div>
+
+  <div class="grid2">
+    <div class="card card-blue">
+      <div class="card-title blue">Nguyên tắc then chốt</div>
+      <ul class="blist">
+        <li>Phải có bộ nguyên tắc <strong>TRƯỚC</strong>, sau đó mới Kaizen lên — không thể cải tiến cái không có nền móng</li>
+        <li>Luật chơi thống nhất, rõ ràng, <strong>giải thích được bằng dữ liệu</strong> — không phải cảm tính</li>
+        <li>Leader phải nhớ và <strong>tuân thủ trước tiên</strong> — nếu leader không gương mẫu thì nhân viên sẽ không bao giờ tuân thủ</li>
+        <li>Tiêu chí phải <strong>minh bạch và đo lường được</strong>, không mang tính chủ quan</li>
+      </ul>
+    </div>
+
+    <div class="card card-amber">
+      <div class="card-title amber">Cách xây dựng từng bước</div>
+      <div class="steps mb0">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body"><strong>Liệt kê vấn đề thực tế</strong><p>Tình huống nào trong team hay gây tranh cãi, bất đồng, hoặc ai xử lý theo kiểu riêng?</p></div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body"><strong>Viết nguyên tắc kèm lý do</strong><p>Mỗi nguyên tắc phải giải thích được bằng logic hoặc số liệu — không phải "vì tôi nói vậy"</p></div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body"><strong>Họp team thông qua</strong><p>Lấy ý kiến, chỉnh sửa và đồng thuận — để team thấy mình có tiếng nói, không phải bị áp đặt</p></div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-body"><strong>Áp dụng nhất quán 30–60 ngày</strong><p>Bất kể áp lực từ ai. Giai đoạn đầu là quan trọng nhất để tạo thói quen</p></div>
+        </div>
+        <div class="step">
+          <div class="step-num">5</div>
+          <div class="step-body"><strong>Review định kỳ 3–6 tháng</strong><p>Nguyên tắc nào cần cập nhật theo thực tế mới? Bộ nguyên tắc phải sống động, không cũ kỹ</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="alert alert-gold">
+    💡 <strong>Điểm hay bị bỏ qua:</strong> Khi có ai đó (kể cả sếp) yêu cầu thay đổi nguyên tắc đột xuất, phải hỏi: <em>"Đây là tình huống ngoại lệ hay cần sửa luật?"</em> — Nếu là ngoại lệ thì xử lý riêng, nếu cần sửa luật thì đi đúng quy trình review. <strong>Không sửa tức thời để chiều lòng ai.</strong>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ SECTION 2 ═══ -->
+<section class="section" id="sec2">
+  <div class="section-header">
+    <div class="section-num">02</div>
+    <div class="section-title">Xử Lý Vấn Đề Theo Từng Bước<small>Chia nhỏ để chinh phục</small></div>
+  </div>
+
+  <div class="alert alert-blue">
+    <strong>🔑 Nguyên tắc cốt lõi:</strong> Khi gặp vấn đề lớn không xử lý được, <strong>không dừng lại</strong> — chia nhỏ xuống. Từ mức 5 → 4 → 3 → 2 → 1 cho đến khi tìm được điểm có thể hành động ngay. Vấn đề lớn thường gây tê liệt vì quá áp lực — chia nhỏ giúp team tiến được.
+  </div>
+
+  <p class="h3">3 Góc Độ Phải Phân Tích Mọi Vấn Đề</p>
+  <div class="grid3">
+    <div class="card card-red">
+      <div class="card-title red">🔍 Nguyên Nhân Gốc Rễ</div>
+      <p>Hỏi <strong>"Tại sao?"</strong> ít nhất 5 lần (phương pháp 5 Whys). Không dừng lại ở triệu chứng — phải tìm được căn nguyên thật sự. Xử lý triệu chứng chỉ là giải pháp tạm thời.</p>
+    </div>
+    <div class="card card-amber">
+      <div class="card-title amber">💰 Phân Tích Chi Phí</div>
+      <p>Chi phí khắc phục là bao nhiêu? So với chi phí nếu <strong>không</strong> khắc phục thì sao? Quyết định dựa trên số liệu, không dựa trên cảm giác hay cảm tính.</p>
+    </div>
+    <div class="card card-blue">
+      <div class="card-title blue">⚙️ Tác Động Vận Hành</div>
+      <p>Ảnh hưởng đến hợp đồng, vận hành, nhân sự như thế nào? Đánh giá <strong>toàn bộ tác động</strong> trước khi hành động, không chỉ nhìn một khía cạnh.</p>
+    </div>
+  </div>
+
+  <p class="h3 mt8">Quy Trình 3 Bước Xử Lý Khi Nhân Viên Phản Ánh Bất Công</p>
+  <div class="grid3">
+    <div class="card">
+      <div style="text-align:center;margin-bottom:10px"><span style="width:36px;height:36px;background:var(--blue);color:white;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:16px">1</span></div>
+      <div class="card-title blue" style="text-align:center">Gặp Riêng</div>
+      <p>Luôn <strong>lắng nghe trước khi phán xét</strong>. Tạo không gian để người đó nói hết. Không ngắt lời, không bảo vệ ai ngay lập tức dù bản năng muốn làm vậy.</p>
+    </div>
+    <div class="card">
+      <div style="text-align:center;margin-bottom:10px"><span style="width:36px;height:36px;background:var(--amber);color:white;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:16px">2</span></div>
+      <div class="card-title amber" style="text-align:center">Kiểm Tra Dữ Liệu</div>
+      <p>Ra về kiểm tra thông tin thực tế. <strong>Lấy số liệu, bằng chứng cụ thể</strong>. Không tin vào cảm giác hay nghe nói. Dữ liệu mới là căn cứ để phán xét.</p>
+    </div>
+    <div class="card">
+      <div style="text-align:center;margin-bottom:10px"><span style="width:36px;height:36px;background:var(--green);color:white;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:16px">3</span></div>
+      <div class="card-title green" style="text-align:center">Điều Chỉnh Có Căn Cứ</div>
+      <p>Chỉ điều chỉnh khi có cơ sở rõ ràng. Nếu không có cơ sở thì <strong>giải thích rõ tại sao</strong> giữ nguyên — không im lặng, không né tránh.</p>
+    </div>
+  </div>
+
+  <p class="h3 mt8">Lập Kế Hoạch Ứng Phó 2 Kịch Bản</p>
+  <div class="compare-wrap">
+    <div class="compare-card good">
+      <div class="compare-head">✅ Kịch Bản Tốt — Cần chuẩn bị gì?</div>
+      <ul class="blist">
+        <li>Định nghĩa rõ <strong>"tốt" là gì</strong>: số liệu, chỉ số cụ thể — không mơ hồ</li>
+        <li>Nếu đạt được: <strong>hành động tiếp theo</strong> là gì?</li>
+        <li>Phân bổ nguồn lực thế nào khi mở rộng quy mô?</li>
+        <li>Ai được khen thưởng / ghi nhận?</li>
+      </ul>
+    </div>
+    <div class="compare-card bad">
+      <div class="compare-head">⚠️ Kịch Bản Xấu — Cần chuẩn bị gì?</div>
+      <ul class="blist">
+        <li>Ngưỡng nào được gọi là "xấu": khi nào phải <strong>báo động</strong>?</li>
+        <li>Plan B là gì, <strong>ai chịu trách nhiệm</strong> thực hiện?</li>
+        <li>Nguồn lực dự phòng (backup) ở đâu?</li>
+        <li>Thời điểm quyết định: khi nào phải <strong>stop & pivot</strong>?</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="alert alert-gold">
+    🎯 <strong>Tầm nhìn lãnh đạo:</strong> Người quản lý tốt là người làm sẵn kịch bản trước. Cam kết có backup plan không phải biểu hiện của sự yếu đuối — mà là <strong>dấu hiệu của tư duy trưởng thành</strong>.
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ SECTION 3 ═══ -->
+<section class="section" id="sec3">
+  <div class="section-header">
+    <div class="section-num">03</div>
+    <div class="section-title">SKA Framework<small>Bộ khung đánh giá & phát triển nhân sự</small></div>
+  </div>
+
+  <div class="ska-grid">
+    <div class="ska-card" style="border-top:3px solid var(--blue)">
+      <div class="ska-label" style="color:var(--blue)">S</div>
+      <div class="ska-name">Skill — Kỹ năng</div>
+      <p>Kỹ năng làm việc thực tế: technical skill, soft skill, khả năng thao tác và thực thi công việc cụ thể.</p>
+      <span class="ska-tag tag-green">✓ Có thể đào tạo được</span>
+    </div>
+    <div class="ska-card" style="border-top:3px solid var(--amber)">
+      <div class="ska-label" style="color:var(--amber)">K</div>
+      <div class="ska-name">Knowledge — Kiến thức</div>
+      <p>Kiến thức nền tảng: hiểu biết về ngành, quy trình, sản phẩm, thị trường và bối cảnh công việc.</p>
+      <span class="ska-tag tag-green">✓ Có thể đào tạo được</span>
+    </div>
+    <div class="ska-card" style="border-top:3px solid var(--red)">
+      <div class="ska-label" style="color:var(--red)">A</div>
+      <div class="ska-name">Attitude — Thái độ</div>
+      <p>Thái độ làm việc: trách nhiệm, chủ động, tôn trọng, cam kết, muốn học hỏi và phát triển bản thân.</p>
+      <span class="ska-tag tag-red">✗ Rất khó đào tạo</span>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="alert alert-green mb0">
+      <strong>✅ Thiếu S hoặc K → Đào tạo:</strong> Giao việc có định hướng, cho đi học, rèn luyện qua thực tế. Đây là nhóm có tiềm năng, <strong>xứng đáng đầu tư</strong>. Họ có thể không làm được ngay nhưng họ muốn làm tốt.
+    </div>
+    <div class="alert alert-red mb0">
+      <strong>❌ Thiếu A → Thay người:</strong> Người thiếu thái độ rất khó đào tạo, mất nhiều thời gian và ảnh hưởng tiêu cực đến cả team. Giữ lại là rủi ro cho tổ chức — không chỉ cho bản thân người đó.
+    </div>
+  </div>
+
+  <div style="margin-top:14px">
+    <div class="card card-amber">
+      <div class="card-title amber">⚠️ Trường Hợp Bắt Buộc Phải Giữ Người Thiếu A</div>
+      <p style="margin-bottom:12px">Nếu buộc phải giữ (vì là người nhà, hoặc tình huống đặc biệt), phải thực hiện đầy đủ 3 bước:</p>
+      <div class="steps mb0">
+        <div class="step">
+          <div class="step-num" style="background:var(--amber)">1</div>
+          <div class="step-body"><strong>Cam kết rõ ràng — có văn bản, có ký tên</strong><p>Không dựa vào lời hứa miệng. Văn bản bảo vệ cả hai phía và tạo sự nghiêm túc.</p></div>
+        </div>
+        <div class="step">
+          <div class="step-num" style="background:var(--amber)">2</div>
+          <div class="step-body"><strong>Xác định thời gian và output cụ thể</strong><p>"Trong X tuần/tháng, output cần đạt là gì? Tiêu chí nào mới được coi là hoàn thành?"</p></div>
+        </div>
+        <div class="step">
+          <div class="step-num" style="background:var(--amber)">3</div>
+          <div class="step-body"><strong>Thực hiện đúng cam kết khi hết hạn</strong><p>Nếu hết thời hạn mà không đạt → thực hiện đúng như đã cam kết. Không ngoại lệ thêm lần nữa.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="h3" style="margin-top:16px">Cách Nhận Biết Người Thiếu A (Hay Bị Nhầm Với Thiếu S/K)</p>
+  <div class="compare-wrap">
+    <div class="compare-card bad">
+      <div class="compare-head">🚩 Dấu hiệu THIẾU A</div>
+      <ul class="blist">
+        <li><strong>Biết lỗi</strong> nhưng vẫn lặp lại — không phải không biết cách</li>
+        <li><strong>Có thể làm</strong> nhưng không muốn làm khi không có ai giám sát</li>
+        <li>Đổ lỗi cho người khác / hoàn cảnh thay vì nhận trách nhiệm</li>
+        <li>Làm tốt khi có người theo dõi, <strong>cẩu thả khi tự làm</strong></li>
+        <li>Chống đối thay đổi dù có lý do rõ ràng và hợp lý</li>
+      </ul>
+    </div>
+    <div class="compare-card good">
+      <div class="compare-head">✅ Dấu hiệu THIẾU S/K</div>
+      <ul class="blist">
+        <li>Cố gắng hết sức nhưng <strong>kết quả vẫn không đạt</strong> — do chưa có kỹ năng</li>
+        <li>Hối hận thật sự và <strong>tích cực hỏi</strong> để cải thiện</li>
+        <li>Tự nhận lỗi và muốn sửa — không phòng thủ</li>
+        <li>Làm đồng đều, <strong>không chọn lúc có người xem</strong> mới làm tốt</li>
+        <li>Vui vẻ thử cách mới khi được hướng dẫn</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ SECTION 4 ═══ -->
+<section class="section" id="sec4">
+  <div class="section-header">
+    <div class="section-num">04</div>
+    <div class="section-title">Nhận Task & Đàm Phán Nguồn Lực<small>Làm đúng ngay từ đầu, không làm một mình hết mọi thứ</small></div>
+  </div>
+
+  <div class="alert alert-red">
+    <strong>❌ Sai lầm phổ biến nhất:</strong> Nhận task về rồi tự cắm đầu làm hết mọi thứ. Kết quả là burnout, fail, bị đánh giá kém năng lực — trong khi vấn đề thực sự là <strong>thiếu nguồn lực, không phải thiếu năng lực</strong>.
+  </div>
+
+  <p class="h3">Xác Định Rõ 3 Thứ Trước Khi Nói "OK"</p>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th style="width:140px">Cần xác định</th><th>Nội dung cụ thể</th><th>Tại sao quan trọng</th></tr></thead>
+      <tbody>
+        <tr><td><strong>OUTPUT là gì?</strong></td><td>Kết quả cuối cùng cần đạt, như thế nào mới là "xong", ai đánh giá là đạt</td><td>Không có output rõ → làm xong vẫn tranh cãi chưa đạt</td></tr>
+        <tr><td><strong>INPUT cần gì?</strong></td><td>Nhân sự hỗ trợ, công cụ, dữ liệu, quyền hạn, ngân sách cần thiết</td><td>Không có input → làm một mình → burnout, fail</td></tr>
+        <tr><td><strong>DEADLINE khi nào?</strong></td><td>Deadline cuối cùng và các mốc trung gian cần báo cáo tiến độ</td><td>Không có mốc → không ai biết đang ở đâu, không ai hỗ trợ kịp</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="quote-block">
+    <div class="quote-label">💬 Cách nói với sếp khi thiếu nguồn lực</div>
+    <p>"Em nhận task này và em muốn làm tốt. Để đạt được output <em>[X]</em> trong thời gian <em>[Y]</em>, em cần được hỗ trợ <em>[input cụ thể]</em>. Nếu không có input đó, em dự kiến kết quả sẽ chỉ đạt ở mức <em>[Z]</em>. Mình có thể thống nhất hướng nào ạ?"</p>
+  </div>
+
+  <div class="grid2">
+    <div class="alert alert-blue mb0">
+      <strong>✅ Tại sao cách này hiệu quả:</strong> Bạn không xin — bạn đang đề xuất phương án. Bạn đang bảo vệ sếp khỏi rủi ro thất bại, không phải đang thoái thác. Sếp nhìn thấy bạn tư duy có hệ thống.
+    </div>
+    <div class="alert alert-amber mb0">
+      <strong>⚠️ Lưu ý quan trọng:</strong> Nếu sếp vẫn không cấp nguồn lực mà vẫn yêu cầu output, hãy ghi lại cam kết đó bằng email. Để phòng trường hợp sau bị đổ lỗi khi không đạt được kết quả.
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ SECTION 5 ═══ -->
+<section class="section" id="sec5">
+  <div class="section-header">
+    <div class="section-num">05</div>
+    <div class="section-title">Quy Trình & SOP<small>Khung hoạt động giúp tổ chức không phụ thuộc vào cá nhân</small></div>
+  </div>
+
+  <div class="grid2" style="margin-bottom:14px">
+    <div class="card card-blue">
+      <div class="card-title blue">📋 Quy Trình Chỉ Áp Dụng Nội Bộ</div>
+      <p>Khi có việc <strong>ngoài quy trình</strong>, nhân viên <strong>PHẢI báo lên leader</strong> — không tự xử lý. Leader mới là người quyết định hướng xử lý tiếp theo.</p>
+      <p>Không nên kỳ vọng nhân viên tự xử lý những tình huống nằm ngoài SOP — đó là trách nhiệm của leader.</p>
+    </div>
+    <div class="card card-red">
+      <div class="card-title red">🚨 Không Bỏ Bước Dù Gấp</div>
+      <p>Đặc biệt khi có sự cố: phải <strong>báo cấp trên TRƯỚC</strong> rồi mới xử lý.</p>
+      <p>Nếu không có quy tắc này, cấp dưới sẽ tự quyết những việc lớn mà cấp trên không hay biết — rủi ro rất cao.</p>
+    </div>
+  </div>
+
+  <div class="card card-amber" style="margin-bottom:14px">
+    <div class="card-title amber">⚠️ Không Xếp Người Vào Chỗ Cho Đủ Số Lượng</div>
+    <p>Xếp người vào vị trí phải căn cứ <strong>năng lực và rủi ro của vị trí đó</strong>. Xếp sai người = rủi ro cho cả tổ chức — không chỉ là vấn đề của cá nhân người đó.</p>
+  </div>
+
+  <p class="h3">SOP Tốt Cần Có Đủ 4 Yếu Tố</p>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Yếu tố</th><th>Nội dung cần có</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Bước thực hiện rõ ràng</strong></td><td>Ai làm gì, làm như thế nào, theo trình tự nào. Không để nhân viên tự suy đoán vì mỗi người sẽ làm một kiểu khác nhau.</td></tr>
+        <tr><td><strong>Điều kiện ngoại lệ</strong></td><td>Những trường hợp nào được coi là "ngoài SOP" và cần phải leo thang lên leader để xử lý.</td></tr>
+        <tr><td><strong>Ngưỡng báo cáo</strong></td><td>Khi nào thì báo cáo ngay (ưu tiên cao), khi nào thì xử lý trước báo sau (ưu tiên thấp hơn).</td></tr>
+        <tr><td><strong>Tài liệu kèm theo</strong></td><td>Form mẫu, checklist, template để nhân viên không cần phải nhớ hết mọi chi tiết trong đầu.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="alert alert-gold">
+    💡 <strong>Nguyên tắc KAIZEN:</strong> Phải có bộ tiêu chuẩn trước rồi mới Kaizen lên. Cải tiến một quy trình chưa được chuẩn hoá = cải tiến trên nền không ổn định.
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ SECTION 6 ═══ -->
+<section class="section" id="sec6">
+  <div class="section-header">
+    <div class="section-num">06</div>
+    <div class="section-title">Làm Việc Với Khách Hàng<small>Chủ động — Dữ liệu — Win-win</small></div>
+  </div>
+
+  <div class="alert alert-blue">
+    <strong>🧠 Tư duy nền tảng:</strong> Với khách hàng, luôn ở thế "kéo dưới" để phục vụ. Nhưng phục vụ <strong>không có nghĩa là im lặng chịu đựng</strong> — mà là chủ động giao tiếp để giải quyết vấn đề tốt nhất cho cả hai bên.
+  </div>
+
+  <p class="h3">4 Nguyên Tắc Giao Tiếp Với Khách Hàng</p>
+  <div class="tbl-wrap" style="margin-bottom:14px">
+    <table>
+      <thead><tr><th>Nguyên tắc</th><th>Giải thích</th></tr></thead>
+      <tbody>
+        <tr><td><strong>❌ Không im lặng</strong></td><td>Im lặng khi có vấn đề = KH tự giải thích theo chiều xấu nhất. Luôn <strong>chủ động lên tiếng trước</strong> khi KH phải hỏi. Sự im lặng bị hiểu là không quan tâm.</td></tr>
+        <tr><td><strong>📋 Liệt kê khó khăn trước</strong></td><td>Trước khi gặp KH, liệt kê hết các khó khăn thực tế đang gặp. Để khi trao đổi, có thể tự tin nêu ra và <strong>cùng tìm giải pháp</strong> thay vì bị bất ngờ.</td></tr>
+        <tr><td><strong>🤝 Hướng đến win-win</strong></td><td>Không phải xin lỗi suông. Phải tìm ra giải pháp cụ thể: bên nào nhượng gì, đổi lại gì, timeline như thế nào. Đàm phán để cả hai đều có lợi.</td></tr>
+        <tr><td><strong>📊 Dùng data thuyết phục</strong></td><td>Khi nói về vấn đề, phải có số liệu cụ thể: tỷ lệ %, số lần, thời gian xảy ra. <strong>KH khó tranh cãi với data</strong> hơn là với lời nói chung chung.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="h3">Quy Trình Xử Lý Vấn Đề Với KH Bằng Data</p>
+  <div class="flow">
+    <div class="flow-step"><span class="flow-arrow">›</span><div class="flow-num">1</div><div class="flow-title">Thu Thập Data</div><div class="flow-desc">% vấn đề xảy ra ở đâu? Tần suất, thời gian, mức độ ảnh hưởng thực tế</div></div>
+    <div class="flow-step"><span class="flow-arrow">›</span><div class="flow-num">2</div><div class="flow-title">Phân Tích</div><div class="flow-desc">Vấn đề nào cấp bách? Nguyên nhân gốc rễ? Chi phí khắc phục?</div></div>
+    <div class="flow-step"><span class="flow-arrow">›</span><div class="flow-num">3</div><div class="flow-title">Trao Đổi KH</div><div class="flow-desc">Trình bày bằng số liệu. KH xác nhận. Cùng thống nhất ưu tiên giải quyết</div></div>
+    <div class="flow-step"><div class="flow-num">4</div><div class="flow-title">Giải Quyết</div><div class="flow-desc">Team vào giải quyết theo thứ tự ưu tiên đã thống nhất với KH</div></div>
+  </div>
+
+  <div class="alert alert-gold">
+    🏆 <strong>Kết quả khi làm đúng:</strong> KH cảm thấy được tôn trọng và được phục vụ chu đáo. Chất lượng dịch vụ tăng, khả năng tái ký hợp đồng cao hơn. Ngược lại nếu im lặng: KH đánh giá tiêu cực, mất hợp đồng dù thực tế chưa quá tệ.
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ TỔNG KẾT ═══ -->
+<section class="section" id="summary">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--gold);font-size:22px">★</div>
+    <div class="section-title">Tổng Kết — 6 Tư Duy Cốt Lõi<small>Ghi nhớ và áp dụng mỗi ngày</small></div>
+  </div>
+
+  <div class="summary-grid">
+    <div class="summary-card"><div class="sum-icon">01</div><div><div class="sum-title">Bộ Nguyên Tắc</div><div class="sum-desc">Phải có luật chơi rõ ràng trước. Không có luật = loạn. Leader phải là người tuân thủ và gương mẫu trước tiên.</div></div></div>
+    <div class="summary-card"><div class="sum-icon">02</div><div><div class="sum-title">Chia Nhỏ Vấn Đề</div><div class="sum-desc">Vấn đề lớn không xử lý được thì chia nhỏ. Luôn phân tích 3 góc độ: nguyên nhân gốc rễ, chi phí, tác động vận hành.</div></div></div>
+    <div class="summary-card"><div class="sum-icon">03</div><div><div class="sum-title">SKA & Thái Độ</div><div class="sum-desc">Thiếu S/K thì đào tạo. Thiếu A thì thay người. Nếu buộc giữ thì phải có cam kết rõ ràng, có ký tên văn bản.</div></div></div>
+    <div class="summary-card"><div class="sum-icon">04</div><div><div class="sum-title">Input & Output</div><div class="sum-desc">Nhận task phải xác định rõ output và input nguồn lực. Không để mình tự làm hết mọi thứ một mình.</div></div></div>
+    <div class="summary-card"><div class="sum-icon">05</div><div><div class="sum-title">Quy Trình SOP</div><div class="sum-desc">Ngoài quy trình phải báo cấp trên. Dù gấp không được bỏ bước. Xếp người theo năng lực, không theo số lượng cho đủ.</div></div></div>
+    <div class="summary-card"><div class="sum-icon">06</div><div><div class="sum-title">Data & Khách Hàng</div><div class="sum-desc">Chủ động giao tiếp, dùng số liệu. Hướng tới win-win. Không bao giờ im lặng khi có vấn đề với khách hàng.</div></div></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <strong>Kinh Nghiệm Lãnh Đạo & Quản Lý Thực Chiến</strong><br>
+  <span style="margin-top:6px;display:block">Tài liệu lưu trữ cá nhân — Đúc rút từ thực tế</span>
+</footer>
+
+<a href="#" class="back-top" title="Về đầu trang">↑</a>
+
+<script>
+// Progress bar
+window.addEventListener('scroll', () => {
+  const s = document.documentElement;
+  const p = (s.scrollTop / (s.scrollHeight - s.clientHeight)) * 100;
+  document.getElementById('progressBar').style.width = p + '%';
+});
+
+// Active nav on scroll
+const sections = document.querySelectorAll('section[id]');
+const tabs = document.querySelectorAll('.nav-tab');
+const navWrap = document.querySelector('.nav-wrap');
+
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const id = e.target.id;
+      tabs.forEach(t => t.classList.toggle('active', t.getAttribute('href') === '#' + id));
+      const active = document.querySelector('.nav-tab.active');
+      if (active) active.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    }
+  });
+}, { rootMargin: '-30% 0px -60% 0px' });
+
+sections.forEach(s => obs.observe(s));
+
+// Smooth scroll
+tabs.forEach(tab => {
+  tab.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(tab.getAttribute('href'));
+    if (target) {
+      const top = target.getBoundingClientRect().top + window.scrollY - navWrap.offsetHeight - 16;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+  });
+});
+</script>
+</body>
+</html>
